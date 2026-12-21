@@ -31,7 +31,7 @@ export const CONFIG = {
 	},
 	// How long the /delete data confirmation buttons work.
 	deleteData: { confirmSeconds: 60 },
-	rob: { stealPercent: 10, windowSeconds: 25, minVictimCash: 1000 },
+	rob: { stealPercent: 10, windowSeconds: 15, minVictimCash: 1000 },
 	scratch: {
 		betCap: 650_000,
 		multipliers: { target: 2, dice: 3, bag: 5, diamond: 10 },
