@@ -1,4 +1,4 @@
-// Builds static/logo.svg (tight crop) and assets/motu-avatar.png (centred in a circle for a profile picture; needs ImageMagick) from the same shapes.
+// Builds static/logo.svg (tight crop), static/logo-head.svg (head only, for the favicon and header) and assets/motu-avatar.png (centred in a circle for a profile picture; needs ImageMagick) from the same shapes.
 // Each outline is a filled shape whose width ramps like a pen stroke. Points below were traced from the original full drawing.
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -96,12 +96,19 @@ const art = `	<path fill="#fee492" d="M${body.map((p) => p.join(" ")).join("L")}
 	<path fill="#22201d" d="${shapes.join("")}"/>
 	<ellipse fill="#030304" cx="411.5" cy="403" rx="66.5" ry="65"/>
 	<ellipse fill="#030304" cx="588.5" cy="403" rx="66.5" ry="65"/>`;
-const render = (viewBox) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="Motu">
+// Head only: the round head with the sunglasses, no neck or body. Same shapes and colours as the full figure.
+const headArt = `	<ellipse fill="#fee492" cx="500" cy="401.5" rx="208" ry="208.5"/>
+	<path fill="#22201d" d="${shapes[0]}${shapes[shapes.length - 1]}"/>
+	<ellipse fill="#030304" cx="411.5" cy="403" rx="66.5" ry="65"/>
+	<ellipse fill="#030304" cx="588.5" cy="403" rx="66.5" ry="65"/>`;
+const render = (viewBox, content = art) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="Motu">
 	<title>Motu</title>
-${art}
+${content}
 </svg>
 `;
 // Logo: the figure fills a square frame. Avatar: a circle of radius 725 centred on the figure at (555, 727).
 writeFileSync(new URL("../static/logo.svg", import.meta.url), render("0 172 1110 1110"));
+// Head: a square frame centred on the head (500, 401.5) with a small even margin.
+writeFileSync(new URL("../static/logo-head.svg", import.meta.url), render("272 173.5 456 456", headArt));
 execFileSync("magick", ["-density", "300", "-background", "none", "svg:-", "-resize", "1024x1024", new URL("../assets/motu-avatar.png", import.meta.url).pathname.replace(/^\/(\w:)/, "$1")], { input: render("-170 2 1450 1450") });
-console.log("wrote static/logo.svg and assets/motu-avatar.png");
+console.log("wrote static/logo.svg, static/logo-head.svg and assets/motu-avatar.png");

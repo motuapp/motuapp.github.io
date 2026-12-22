@@ -30,7 +30,7 @@
 
 <header>
 	<nav class="bar">
-		<a class="brand" href="/"><img class="logo" src="/logo.svg" alt="" width="28" height="28" />Motu</a>
+		<a class="brand" href="/"><img class="logo" src="/logo-head.svg" alt="" width="28" height="28" />Motu</a>
 		<div class="links">
 			{#each sections as s}
 				<a href={s.href} class={{ on: s === section }}>{s.title}</a>
