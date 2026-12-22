@@ -29,6 +29,7 @@ Motu stores the following in a database. Nothing else is saved.
 | --- | --- |
 | Player account | Your Discord user ID, cash, bank, laboratory ampoules, laboratory level and stored earnings, and when the account was created and the lab last updated |
 | Rate limit record | Your Discord user ID, the start time of your current command window and how many commands you ran in it |
+| Server activity | Your Discord user ID and the ID of each server where you ran an economy command, so a server's leaderboard lists only its own players |
 | Scratch cards | Your Discord user ID, the bet, the card's symbols, which squares you scratched and whether the card is open, done or abandoned |
 | Robberies | The server ID, channel ID, the robber's and the victim's Discord user IDs, when the robbery window ends and its status |
 
@@ -58,7 +59,7 @@ This documentation site is hosted on GitHub Pages. It has no accounts, no analyt
 You can delete your own data at any time with [`/delete data`](/misc/commands/delete/). It works in servers and in DMs with the bot.
 
 - Motu shows you a warning that only you can see, with Delete my data and Cancel buttons. You have {C.deleteData.confirmSeconds} seconds to confirm, and only the person who ran the command can use the buttons.
-- Confirming permanently deletes, in one step, your player account (cash, bank and laboratory), your scratch cards, every robbery record where you were the robber or the victim, and your rate limit record. This cannot be undone.
+- Confirming permanently deletes, in one step, your player account (cash, bank and laboratory), the servers you were seen in, your scratch cards, every robbery record where you were the robber or the victim, and your rate limit record. This cannot be undone.
 - You cannot delete your data while a robbery involving you is still running. A robbery lasts {C.rob.windowSeconds} seconds, so try again afterwards.
 - If nothing is stored about you, Motu tells you so.
 

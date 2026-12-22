@@ -38,7 +38,18 @@ export const commands: Command[] = [
 			{ command: "/balance", note: "Shows your own balance." },
 			{ command: "/balance user:@sam", note: "Shows Sam's balance without creating an account for them." }
 		],
-		notes: ["Leave user out to see your own balance. Rank orders players by cash plus bank. Someone who has never played shows zeros."]
+		notes: [
+			"Leave user out to see your own balance. Rank orders players by cash plus bank. Someone who has never played shows zeros.",
+			"Your own balance has Deposit all and Withdraw all buttons. Only you can use them, and they grey out after a short while."
+		]
+	},
+	{
+		slug: "leaderboard", section: "economy", serverOnly: true, guide: bank,
+		summary: "See the richest players in this server.",
+		usage: ["/leaderboard"],
+		options: [],
+		examples: [{ command: "/leaderboard", note: "Shows the top 10 players of this server by cash plus bank, and your own rank." }],
+		notes: ["Only players who have used Motu in this server are listed, so someone shows up after their first command here. Balances are the same in every server; each server just has its own list."]
 	},
 	{
 		slug: "deposit", section: "economy", serverOnly: true, guide: bank,
@@ -66,14 +77,16 @@ export const commands: Command[] = [
 		summary: "Beg strangers for a few bucks.",
 		usage: ["/beg"],
 		options: [],
-		examples: [{ command: "/beg", note: "Rolls a payout tier and adds the amount to your cash." }]
+		examples: [{ command: "/beg", note: "Rolls a payout tier and adds the amount to your cash." }],
+		notes: ["The result has an Again button that does the same thing without typing. Only you can press it, it counts toward the rate limit, and it greys out after a short while."]
 	},
 	{
 		slug: "work", section: "economy", serverOnly: true, guide: earning,
 		summary: "Work a random job for an hourly wage.",
 		usage: ["/work"],
 		options: [],
-		examples: [{ command: "/work", note: "Pays a random hourly rate times a random shift length." }]
+		examples: [{ command: "/work", note: "Pays a random hourly rate times a random shift length." }],
+		notes: ["The result has an Again button that does the same thing without typing. Only you can press it, it counts toward the rate limit, and it greys out after a short while."]
 	},
 	{
 		slug: "lab", section: "economy", serverOnly: true, guide: { title: "Laboratory", href: "/economy/laboratory/" },
@@ -103,14 +116,15 @@ export const commands: Command[] = [
 			{ command: "/scratch bet:500", note: "Scratches a card with a 500 bet." },
 			{ command: "/scratch bet:2.5k", note: "Bets 2,500." },
 			{ command: "/scratch bet:all", note: "Bets all your cash, up to the maximum." }
-		]
+		],
+		notes: ["When a card is finished it shows an Again button that deals a new card with the same bet. Only you can press it, it counts toward the rate limit, and it greys out after a short while."]
 	},
 	{
 		slug: "rob", section: "economy", serverOnly: true, guide: robbery,
 		summary: "Try to rob another player's cash.",
 		usage: ["/rob <user>"],
 		options: [user("Who to rob", true)],
-		examples: [{ command: "/rob user:@sam", note: "Starts a robbery. Sam can answer with /stop in time." }],
+		examples: [{ command: "/rob user:@sam", note: "Starts a robbery. Sam can answer with /stop or the Stop button in time." }],
 		notes: ["The target must be another player in this server, not a bot or yourself, with an economy account and enough cash to rob."]
 	},
 	{
@@ -119,7 +133,10 @@ export const commands: Command[] = [
 		usage: ["/stop"],
 		options: [],
 		examples: [{ command: "/stop", note: "Cancels the robbery in progress against you." }],
-		notes: ["Run it in the same channel as the robbery. If you are in another channel, Motu tells you where to go."]
+		notes: [
+			"Run it in the same channel as the robbery. If you are in another channel, Motu tells you where to go.",
+			"The robbery alert also has a Stop button that does the same. Only the player being robbed can press it, and it greys out when the time is up."
+		]
 	},
 	{
 		slug: "ping", section: "misc", serverOnly: false,

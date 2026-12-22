@@ -1,6 +1,6 @@
 ---
 title: Economy
-lead: Cash, bank, jobs, the laboratory, scratch cards and robbery.
+lead: Cash, bank, jobs, the laboratory, scratch cards, robbery and the leaderboard.
 ---
 
 <script lang="ts">
@@ -15,6 +15,9 @@ lead: Cash, bank, jobs, the laboratory, scratch cards and robbery.
 3. Run [`/deposit amount:all`](/economy/commands/deposit/) to keep your money safe. Only cash can be robbed.
 4. At {fmt(C.lab.price)} cash, [`/lab buy`](/economy/commands/lab/) gets you a laboratory that earns every hour.
 5. [`/scratch`](/economy/commands/scratch/) plays a scratch card with the cash you choose to bet.
+6. [`/leaderboard`](/economy/commands/leaderboard/) shows the richest players of your server.
+
+Many results have buttons: Again on `/beg`, `/work` and finished scratch cards, Deposit all and Withdraw all on `/balance`, and Stop on a robbery alert. Only the player the message is about can press them, and they grey out after a short while.
 
 ## Guides
 

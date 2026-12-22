@@ -29,6 +29,8 @@ export const CONFIG = {
 			{ name: "Pilot", min: 60, max: 76 },
 		],
 	},
+	// How long buttons (again, deposit all, ...) stay usable before they grey out; Discord's edit window is 15 minutes.
+	buttons: { expireSeconds: 120 },
 	// How long the /delete data confirmation buttons work.
 	deleteData: { confirmSeconds: 60 },
 	rob: { stealPercent: 10, windowSeconds: 15, minVictimCash: 1000 },

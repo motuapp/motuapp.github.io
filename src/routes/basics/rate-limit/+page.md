@@ -11,5 +11,6 @@ You can run **{C.rateLimit.max} commands every {C.rateLimit.windowSeconds} secon
 
 - Every slash command counts, including [`/ping`](/misc/commands/ping/), [`/rizz`](/misc/commands/rizz/) and [`/delete data`](/misc/commands/delete/).
 - Clicking buttons, such as the squares on a scratch card or the confirmation on `/delete data`, does not count. The [`/scratch`](/economy/commands/scratch/) command that starts a card does.
+- The **Again** buttons on `/beg`, `/work` and finished scratch cards run the command again, so they do count.
 - A command that is over the limit does nothing: no money moves and no state changes. Wait a few seconds and run it again.
 - `/ping`, `/rizz` and `/delete data` never create an account.

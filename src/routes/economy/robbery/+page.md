@@ -9,7 +9,7 @@ lead: How /rob and /stop work.
 	const r = C.rob;
 </script>
 
-[`/rob`](/economy/commands/rob/) pings the victim, who has **{r.windowSeconds} seconds** to answer with [`/stop`](/economy/commands/stop/) in the same channel. If they do not, you take **{r.stealPercent}%** of the cash they hold at that moment, rounded down.
+[`/rob`](/economy/commands/rob/) pings the victim, who has **{r.windowSeconds} seconds** to answer with the **Stop** button on the alert or with [`/stop`](/economy/commands/stop/) in the same channel. Only the victim can press the button, and it greys out when the time is up. If they do not, you take **{r.stealPercent}%** of the cash they hold at that moment, rounded down.
 
 ## Rules
 
